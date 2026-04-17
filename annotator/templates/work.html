@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Labeling Platform</title>
+</head>
+<body style="font-family: Arial; background-color: #f4f6f8; text-align: center;">
+
+    <div style="max-width:600px; margin:50px auto; background:white; padding:20px; border-radius:10px; box-shadow:0px 0px 10px rgba(0,0,0,0.1);">
+
+        <h2>AI Labeling Platform</h2>
+
+        <p>✅ Completed: {{ completed }}</p>
+        <p>📌 Remaining: {{ remaining }}</p>
+
+        <hr>
+
+        {% if task %}
+            <div style="margin-bottom:20px;">
+                <h3>Translate this:</h3>
+                <p style="font-size:20px;"><b>{{ task.text }}</b></p>
+                <p><i>Language: {{ task.language }}</i></p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="text" name="label" placeholder="Type your answer"
+                       style="width:80%; padding:10px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc;">
+                <br>
+                <button type="submit"
+                        style="padding:10px 20px; background:#4CAF50; color:white; border:none; border-radius:5px;">
+                    Submit → Next
+                </button>
+            </form>
+
+        {% else %}
+            <h3>🎉 No more tasks available</h3>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

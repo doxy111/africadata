@@ -1,0 +1,8 @@
+<h1>AI Labeling Platform</h1>
+
+{% if task %}
+    <p><b>Translate this:</b> {{ task.text }}</p>
+    <p><i>Language:</i> {{ task.language }}</p>
+{% else %}
+    <p>No tasks available</p>
+{% endif %}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard</title>
+</head>
+<body style="text-align:center; font-family: Arial;">
+
+    <h1>🏆 Leaderboard</h1>
+
+    <table border="1" style="margin:auto;">
+        <tr>
+            <th>User</th>
+            <th>Labels Completed</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+            <td>{{ row.user__username }}</td>
+            <td>{{ row.total }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br><br>
+    <a href="/">⬅ Back Home</a>
+
+</body>
+</html>
