@@ -1,29 +1,29 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Leaderboard</title>
-</head>
-<body style="text-align:center; font-family: Arial;">
+{% extends "base.html" %}
 
-    <h1>🏆 Leaderboard</h1>
+{% block content %}
 
-    <table border="1" style="margin:auto;">
-        <tr>
+<h1>🏆 Leaderboard</h1>
+
+<div class="card">
+    <table style="width:100%; border-collapse: collapse;">
+        <tr style="background:#eee;">
+            <th>#</th>
             <th>User</th>
-            <th>Labels Completed</th>
+            <th>Level</th>
+            <th>XP</th>
+            <th>Tasks</th>
         </tr>
 
-        {% for row in data %}
+        {% for user in users %}
         <tr>
-            <td>{{ row.user__username }}</td>
-            <td>{{ row.total }}</td>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ user.username }}</td>
+            <td>Lv. {{ user.level }}</td>
+            <td>{{ user.xp }}</td>
+            <td>{{ user.labels }}</td>
         </tr>
         {% endfor %}
-
     </table>
+</div>
 
-    <br><br>
-    <a href="/">⬅ Back Home</a>
-
-</body>
-</html>
+{% endblock %}

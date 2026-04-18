@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html>
-<body style="text-align:center; margin-top:100px;">
+<head>
+    <title>Login</title>
+</head>
+<body>
 
-<h2>Login</h2>
+<h1>Login</h1>
 
 <form method="POST">
     {% csrf_token %}
@@ -10,6 +13,8 @@
     <input type="password" name="password" placeholder="Password"><br><br>
     <button type="submit">Login</button>
 </form>
+
+<a href="/signup/">Create account</a>
 
 </body>
 </html>

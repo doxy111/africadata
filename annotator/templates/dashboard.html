@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>📊 Analytics Dashboard</h1>
+
+<div class="card">
+    <h3>Level {{ level }}</h3>
+    <p>XP: {{ xp }}</p>
+
+    <div style="background:#ddd; border-radius:10px; height:20px;">
+        <div style="width: {{ progress }}%; background:green; height:100%; border-radius:10px;"></div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📈 Activity Chart</h3>
+    <canvas id="activityChart"></canvas>
+</div>
+
+<div class="card">
+    <h3>🏆 Badges</h3>
+
+    {% if badges %}
+        {% for b in badges %}
+            <p>🎖️ {{ b.badge.name }}</p>
+        {% endfor %}
+    {% else %}
+        <p>No badges yet</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>AI Usage</h3>
+    <p>{{ ai_percentage }}%</p>
+</div>
+
+<!-- 📊 CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const labels = [
+    {% for day in analytics %}
+        "{{ day.date }}",
+    {% endfor %}
+];
+
+const data = [
+    {% for day in analytics %}
+        {{ day.count }},
+    {% endfor %}
+];
+
+const ctx = document.getElementById('activityChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Tasks Completed',
+            data: data
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: true
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}
