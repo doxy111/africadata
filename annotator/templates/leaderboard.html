@@ -1,29 +1,47 @@
-{% extends "base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .container {
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+        }
 
-{% block content %}
+        .card {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
 
-<h1>🏆 Leaderboard</h1>
+        .rank-1 { border: 2px solid gold; }
+        .rank-2 { border: 2px solid silver; }
+        .rank-3 { border: 2px solid #cd7f32; }
+    </style>
+</head>
+<body>
 
-<div class="card">
-    <table style="width:100%; border-collapse: collapse;">
-        <tr style="background:#eee;">
-            <th>#</th>
-            <th>User</th>
-            <th>Level</th>
-            <th>XP</th>
-            <th>Tasks</th>
-        </tr>
+<div class="container">
+    <h2>🏆 Leaderboard</h2>
 
-        {% for user in users %}
-        <tr>
-            <td>{{ forloop.counter }}</td>
-            <td>{{ user.username }}</td>
-            <td>Lv. {{ user.level }}</td>
-            <td>{{ user.xp }}</td>
-            <td>{{ user.labels }}</td>
-        </tr>
-        {% endfor %}
-    </table>
+    {% for user in users %}
+        <div class="card 
+            {% if forloop.counter == 1 %}rank-1{% endif %}
+            {% if forloop.counter == 2 %}rank-2{% endif %}
+            {% if forloop.counter == 3 %}rank-3{% endif %}
+        ">
+            <div>#{{ forloop.counter }} {{ user.user.username }}</div>
+            <div>⭐ {{ user.xp }} XP</div>
+        </div>
+    {% endfor %}
+
 </div>
 
-{% endblock %}
+</body>
+</html>

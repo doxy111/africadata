@@ -8,12 +8,10 @@ SECRET_KEY = 'django-insecure-change-this-before-production'
 
 DEBUG = False
 
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-    ".onrender.com"
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".onrender.com"]
+    
 
-]
+
 
 
 # 📦 INSTALLED APPS
